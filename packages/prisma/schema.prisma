@@ -5,6 +5,15 @@ datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   directUrl = env("DATABASE_DIRECT_URL")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 generator client {
@@ -14,6 +23,15 @@ generator client {
   engineType          = "client"
   moduleFormat        = "cjs"
   importFileExtension = ""
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 generator zod {
@@ -27,22 +45,58 @@ generator zod {
   prismaClientPath         = "../../generated/prisma/client"
   moduleFormat             = "cjs"
   /// createRelationValuesTypes = true
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 generator kysely {
   provider = "prisma-kysely"
   output   = "../kysely"
   fileName = "types.ts"
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 generator enums {
   provider = "prisma-enum-generator"
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum SchedulingType {
   ROUND_ROBIN @map("roundRobin")
   COLLECTIVE  @map("collective")
   MANAGED     @map("managed")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum PeriodType {
@@ -50,12 +104,30 @@ enum PeriodType {
   ROLLING        @map("rolling")
   ROLLING_WINDOW @map("rolling_window")
   RANGE          @map("range")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum CreationSource {
   API_V1 @map("api_v1")
   API_V2 @map("api_v2")
   WEBAPP @map("webapp")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Host {
@@ -82,6 +154,15 @@ model Host {
   @@index([userId])
   @@index([eventTypeId])
   @@index([scheduleId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model HostGroup {
@@ -95,6 +176,15 @@ model HostGroup {
 
   @@index([name])
   @@index([eventTypeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model HostLocation {
@@ -114,6 +204,15 @@ model HostLocation {
   @@unique([userId, eventTypeId])
   @@index([credentialId])
   @@index([eventTypeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CalVideoSettings {
@@ -130,6 +229,15 @@ model CalVideoSettings {
   requireEmailForGuests                Boolean  @default(false)
   createdAt                            DateTime @default(now())
   updatedAt                            DateTime @updatedAt
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model VideoCallGuest {
@@ -144,6 +252,15 @@ model VideoCallGuest {
   @@unique([bookingUid, email])
   @@index([bookingUid])
   @@index([email])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum CancellationReasonRequirement {
@@ -151,6 +268,15 @@ enum CancellationReasonRequirement {
   MANDATORY_HOST_ONLY
   MANDATORY_ATTENDEE_ONLY
   OPTIONAL_BOTH
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model EventType {
@@ -303,6 +429,15 @@ model EventType {
   @@index([parentId])
   @@index([parentId, teamId])
   @@index([restrictionScheduleId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Credential {
@@ -339,6 +474,15 @@ model Credential {
   @@index([invalid])
   @@index([userId, delegationCredentialId])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum IdentityProvider {
@@ -346,6 +490,15 @@ enum IdentityProvider {
   GOOGLE
   SAML
   AZUREAD
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model DestinationCalendar {
@@ -370,11 +523,29 @@ model DestinationCalendar {
   @@index([userId])
   @@index([eventTypeId])
   @@index([credentialId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum UserPermissionRole {
   USER
   ADMIN
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // It holds the password of a User, separate from the User model to avoid leaking the password hash
@@ -382,6 +553,15 @@ model UserPassword {
   hash   String
   userId Int    @unique
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model TravelSchedule {
@@ -395,6 +575,15 @@ model TravelSchedule {
 
   @@index([startDate])
   @@index([endDate])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // It holds Personal Profiles of a User plus it has email, password and other core things..
@@ -519,6 +708,15 @@ model User {
   @@index([identityProvider])
   @@index([identityProviderId])
   @@map(name: "users")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model NotificationsSubscriptions {
@@ -528,6 +726,15 @@ model NotificationsSubscriptions {
   subscription String
 
   @@index([userId, subscription])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // It holds Organization Profiles as well as User Profiles for users that have been added to an organization
@@ -552,6 +759,15 @@ model Profile {
   @@index([uid])
   @@index([userId])
   @@index([organizationId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Team {
@@ -647,6 +863,15 @@ model Team {
 
   @@unique([slug, parentId])
   @@index([parentId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CreditBalance {
@@ -661,6 +886,15 @@ model CreditBalance {
   warningSentAt     DateTime?
   expenseLogs       CreditExpenseLog[]
   purchaseLogs      CreditPurchaseLog[]
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CreditPurchaseLog {
@@ -669,11 +903,29 @@ model CreditPurchaseLog {
   creditBalance   CreditBalance @relation(fields: [creditBalanceId], references: [id], onDelete: Cascade)
   credits         Int
   createdAt       DateTime      @default(now())
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum CreditUsageType {
   SMS
   CAL_AI_PHONE_CALL
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CreditExpenseLog {
@@ -694,11 +946,29 @@ model CreditExpenseLog {
   externalRef     String?          @unique
 
   // @@partial_index([bookingUid])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum CreditType {
   MONTHLY
   ADDITIONAL
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OrganizationSettings {
@@ -733,12 +1003,30 @@ model OrganizationSettings {
   disableAttendeeRescheduleRequestEmail Boolean @default(false)
   disableAttendeeLocationChangeEmail    Boolean @default(false)
   disableAttendeeNewEventEmail          Boolean @default(false)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum MembershipRole {
   MEMBER
   ADMIN
   OWNER
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Membership {
@@ -762,6 +1050,15 @@ model Membership {
   @@index([accepted])
   @@index([role])
   @@index([customRoleId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model VerificationToken {
@@ -781,6 +1078,15 @@ model VerificationToken {
   @@index([token])
   @@index([teamId])
   @@index([secondaryEmailId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model InstantMeetingToken {
@@ -796,6 +1102,15 @@ model InstantMeetingToken {
   updatedAt DateTime @updatedAt
 
   @@index([token])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingReference {
@@ -821,6 +1136,15 @@ model BookingReference {
   @@index([bookingId])
   @@index([type])
   @@index([uid])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Attendee {
@@ -838,6 +1162,15 @@ model Attendee {
   @@index([email])
   @@index([bookingId])
   @@index([email, bookingId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingStatus {
@@ -846,6 +1179,15 @@ enum BookingStatus {
   REJECTED      @map("rejected")
   PENDING       @map("pending")
   AWAITING_HOST @map("awaiting_host")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Booking {
@@ -927,6 +1269,15 @@ model Booking {
   @@index([userId, status, startTime])
   @@index([eventTypeId, status])
   @@index([userId, createdAt])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Tracking {
@@ -940,6 +1291,15 @@ model Tracking {
   utm_content  String?
 
   @@unique([bookingId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Schedule {
@@ -955,6 +1315,15 @@ model Schedule {
   Host                 Host[]
 
   @@index([userId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Availability {
@@ -973,6 +1342,15 @@ model Availability {
   @@index([userId])
   @@index([eventTypeId])
   @@index([scheduleId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model SelectedCalendar {
@@ -1044,6 +1422,15 @@ model SelectedCalendar {
   // Composite indices to optimize calendar-cache queries
   @@index([integration, googleChannelExpiration, error, watchAttempts, maxAttempts], name: "SelectedCalendar_watch_idx")
   @@index([integration, googleChannelExpiration, error, unwatchAttempts, maxAttempts], name: "SelectedCalendar_unwatch_idx")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum EventTypeCustomInputType {
@@ -1053,6 +1440,15 @@ enum EventTypeCustomInputType {
   BOOL     @map("bool")
   RADIO    @map("radio")
   PHONE    @map("phone")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model EventTypeCustomInput {
@@ -1067,6 +1463,15 @@ model EventTypeCustomInput {
   placeholder String                   @default("")
 
   @@index([eventTypeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model ResetPasswordRequest {
@@ -1075,10 +1480,28 @@ model ResetPasswordRequest {
   updatedAt DateTime @updatedAt
   email     String
   expires   DateTime
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum ReminderType {
   PENDING_BOOKING_CONFIRMATION
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model ReminderMail {
@@ -1090,6 +1513,15 @@ model ReminderMail {
 
   @@index([referenceId])
   @@index([reminderType])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Payment {
@@ -1110,11 +1542,29 @@ model Payment {
 
   @@index([bookingId])
   @@index([externalId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum PaymentOption {
   ON_BOOKING
   HOLD
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum WebhookTriggerEvents {
@@ -1137,6 +1587,15 @@ enum WebhookTriggerEvents {
   FORM_SUBMITTED_NO_EVENT
   DELEGATION_CREDENTIAL_ERROR
   WRONG_ASSIGNMENT_REPORT
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Webhook {
@@ -1167,6 +1626,15 @@ model Webhook {
   @@unique([userId, subscriberUrl], name: "courseIdentifier")
   @@unique([platformOAuthClientId, subscriberUrl], name: "oauthclientwebhook")
   @@index([active])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model ApiKey {
@@ -1185,6 +1653,15 @@ model ApiKey {
   rateLimits RateLimit[]
 
   @@index([userId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model RateLimit {
@@ -1200,6 +1677,15 @@ model RateLimit {
   apiKey ApiKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
 
   @@index([apiKeyId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model HashedLink {
@@ -1212,6 +1698,15 @@ model HashedLink {
   usageCount    Int       @default(0)
 
   @@index([eventTypeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Account {
@@ -1234,6 +1729,15 @@ model Account {
   @@unique([provider, providerAccountId])
   @@index([userId])
   @@index([type])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Session {
@@ -1244,6 +1748,15 @@ model Session {
   user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum AppCategories {
@@ -1258,6 +1771,15 @@ enum AppCategories {
   // Wherever video is in use, conferencing should also be used for legacy apps can have it.
   conferencing
   crm
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model App {
@@ -1278,6 +1800,15 @@ model App {
   enabled     Boolean         @default(false)
 
   @@index([enabled])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Feedback {
@@ -1290,6 +1821,15 @@ model Feedback {
 
   @@index([userId])
   @@index([rating])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Deployment {
@@ -1302,12 +1842,30 @@ model Deployment {
   // We encrypt the signature token in the deployment table with the current calendso encryption key
   signatureTokenEncrypted String?
   agreedLicenseAt         DateTime?
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum TimeUnit {
   DAY    @map("day")
   HOUR   @map("hour")
   MINUTE @map("minute")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model WebhookScheduledTriggers {
@@ -1325,6 +1883,15 @@ model WebhookScheduledTriggers {
   booking       Booking?  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 
   // @@partial_index([bookingId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingSeat {
@@ -1340,6 +1907,15 @@ model BookingSeat {
 
   @@index([bookingId])
   @@index([attendeeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model VerifiedNumber {
@@ -1352,6 +1928,15 @@ model VerifiedNumber {
 
   @@index([userId])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model VerifiedEmail {
@@ -1364,6 +1949,15 @@ model VerifiedEmail {
 
   @@index([userId])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Feature {
@@ -1386,6 +1980,15 @@ model Feature {
 
   @@index([enabled])
   @@index([stale])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model UserFeatures {
@@ -1400,6 +2003,15 @@ model UserFeatures {
 
   @@id([userId, featureId])
   @@index([userId, featureId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model TeamFeatures {
@@ -1414,6 +2026,15 @@ model TeamFeatures {
 
   @@id([teamId, featureId])
   @@index([teamId, featureId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum FeatureType {
@@ -1422,16 +2043,43 @@ enum FeatureType {
   OPERATIONAL
   KILL_SWITCH
   PERMISSION
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum RRResetInterval {
   MONTH
   DAY
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum RRTimestampBasis {
   CREATED_AT
   START_TIME
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model SelectedSlots {
@@ -1445,17 +2093,44 @@ model SelectedSlots {
   isSeat           Boolean  @default(false)
 
   @@unique(fields: [userId, slotUtcStartDate, slotUtcEndDate, uid], name: "selectedSlotUnique")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum OAuthClientType {
   CONFIDENTIAL @map("confidential")
   PUBLIC       @map("public")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum OAuthClientStatus {
   PENDING  @map("pending")
   APPROVED @map("approved")
   REJECTED @map("rejected")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OAuthClient {
@@ -1476,6 +2151,15 @@ model OAuthClient {
   createdAt       DateTime          @default(now())
 
   @@index([userId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AccessCode {
@@ -1491,11 +2175,29 @@ model AccessCode {
   team                Team?         @relation(fields: [teamId], references: [id], onDelete: Cascade)
   codeChallenge       String?
   codeChallengeMethod String?       @default("S256")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum AccessScope {
   READ_BOOKING
   READ_PROFILE
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 view BookingTimeStatus {
@@ -1522,6 +2224,15 @@ view BookingTimeStatus {
   rating         Int?
   noShowHost     Boolean?
   isTeamBooking  Boolean
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingDenormalized {
@@ -1561,6 +2272,15 @@ model BookingDenormalized {
   @@index([teamId, isTeamBooking])
   @@index([userId, isTeamBooking])
   @@index([startTime, endTime])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 view BookingTimeStatusDenormalized {
@@ -1589,6 +2309,15 @@ view BookingTimeStatusDenormalized {
   noShowHost     Boolean?
   isTeamBooking  Boolean
   timeStatus     String? // this is the addition on top of BookingDenormalized
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CalendarCache {
@@ -1608,6 +2337,15 @@ model CalendarCache {
   @@id([credentialId, key])
   @@unique([credentialId, key])
   @@index([userId, key])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum RedirectType {
@@ -1615,6 +2353,15 @@ enum RedirectType {
   TeamEventType @map("team-event-type")
   User          @map("user")
   Team          @map("team")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model TempOrgRedirect {
@@ -1631,6 +2378,15 @@ model TempOrgRedirect {
   updatedAt DateTime     @updatedAt
 
   @@unique([from, type, fromOrgId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Avatar {
@@ -1647,6 +2403,15 @@ model Avatar {
 
   @@unique([teamId, userId, isBanner])
   @@map(name: "avatars")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OutOfOfficeEntry {
@@ -1670,6 +2435,15 @@ model OutOfOfficeEntry {
   @@index([userId])
   @@index([toUserId])
   @@index([start, end])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OutOfOfficeReason {
@@ -1681,6 +2455,15 @@ model OutOfOfficeReason {
   user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   entries OutOfOfficeEntry[]
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model UserHolidaySettings {
@@ -1692,6 +2475,15 @@ model UserHolidaySettings {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // Holiday cache for Google Calendar public holidays
@@ -1710,6 +2502,15 @@ model HolidayCache {
   @@unique([countryCode, eventId])
   @@index([countryCode, year])
   @@index([countryCode, date])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // Platform
@@ -1738,6 +2539,15 @@ model PlatformOAuthClient {
   areCalendarEventsEnabled     Boolean @default(true)
 
   createdAt DateTime @default(now())
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model PlatformAuthorizationToken {
@@ -1752,6 +2562,15 @@ model PlatformAuthorizationToken {
   createdAt DateTime @default(now())
 
   @@unique([userId, platformOAuthClientId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AccessToken {
@@ -1766,6 +2585,15 @@ model AccessToken {
 
   platformOAuthClientId String
   userId                Int
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model RefreshToken {
@@ -1780,6 +2608,15 @@ model RefreshToken {
 
   platformOAuthClientId String
   userId                Int
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model DSyncData {
@@ -1792,6 +2629,15 @@ model DSyncData {
 
   createdAttributeToUsers AttributeToUser[] @relation("createdByDSync")
   updatedAttributeToUsers AttributeToUser[] @relation("updatedByDSync")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model DSyncTeamGroupMapping {
@@ -1804,6 +2650,15 @@ model DSyncTeamGroupMapping {
   groupName      String
 
   @@unique([teamId, groupName])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model SecondaryEmail {
@@ -1819,6 +2674,15 @@ model SecondaryEmail {
   @@unique([userId, email])
   @@index([userId])
   @@index([email, emailVerified])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // Needed to store tasks that need to be processed by a background worker or Tasker
@@ -1848,12 +2712,30 @@ model Task {
   @@index([succeededAt])
   // for finding tasks that are scheduled to be executed
   @@index([scheduledAt, succeededAt])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum SMSLockState {
   LOCKED
   UNLOCKED
   REVIEW_NEEDED
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model ManagedOrganization {
@@ -1867,6 +2749,15 @@ model ManagedOrganization {
 
   @@unique([managerOrganizationId, managedOrganizationId])
   @@index([managerOrganizationId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model PlatformBilling {
@@ -1888,6 +2779,15 @@ model PlatformBilling {
   managedBillings  PlatformBilling[] @relation("PlatformManagedBilling")
 
   team Team @relation(fields: [id], references: [id], onDelete: Cascade)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum AttributeType {
@@ -1895,6 +2795,15 @@ enum AttributeType {
   NUMBER
   SINGLE_SELECT
   MULTI_SELECT
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AttributeOption {
@@ -1910,6 +2819,15 @@ model AttributeOption {
   // Such a relation would require its own table to be managed and we don't need it for now.
   contains      String[]
   assignedUsers AttributeToUser[]
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Attribute {
@@ -1938,6 +2856,15 @@ model Attribute {
 
   @@unique([teamId, slug])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AttributeToUser {
@@ -1968,6 +2895,15 @@ model AttributeToUser {
   updatedByDSync   DSyncData? @relation("updatedByDSync", fields: [updatedByDSyncId], references: [directoryId], onDelete: SetNull)
 
   @@unique([memberId, attributeOptionId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum AssignmentReasonEnum {
@@ -1975,6 +2911,15 @@ enum AssignmentReasonEnum {
   RR_REASSIGNED
   REROUTED
   SALESFORCE_ASSIGNMENT
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AssignmentReason {
@@ -1986,11 +2931,29 @@ model AssignmentReason {
   reasonString String
 
   @@index([bookingId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum EventTypeAutoTranslatedField {
   DESCRIPTION
   TITLE
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model DelegationCredential {
@@ -2019,6 +2982,15 @@ model DelegationCredential {
   // Because we don't know which domain the organization might have, we couldn't make "domain" unique here as that would prevent an actual owner of the domain to be unable to use that domain if it is used by someone else.
   @@unique([organizationId, domain])
   @@index([enabled])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // It is for delegation credential
@@ -2037,6 +3009,15 @@ model WorkspacePlatform {
   delegationCredentials    DelegationCredential[]
 
   @@unique([slug])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model EventTypeTranslation {
@@ -2056,24 +3037,60 @@ model EventTypeTranslation {
 
   @@unique([eventTypeId, field, targetLocale])
   @@index([eventTypeId, field, targetLocale])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum WatchlistType {
   EMAIL
   DOMAIN
   USERNAME
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum WatchlistAction {
   REPORT
   BLOCK
   ALERT
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum WatchlistSource {
   MANUAL
   FREE_DOMAIN_POLICY
   SIGNUP
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Watchlist {
@@ -2093,6 +3110,15 @@ model Watchlist {
 
   @@unique([type, value, organizationId])
   @@index([isGlobal, action, organizationId, type, value])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model WatchlistAudit {
@@ -2110,6 +3136,15 @@ model WatchlistAudit {
   watchlist   Watchlist? @relation(fields: [watchlistId], references: [id], onDelete: SetNull)
 
   @@index([watchlistId, changedAt])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model WatchlistEventAudit {
@@ -2118,24 +3153,60 @@ model WatchlistEventAudit {
   eventTypeId Int
   actionTaken WatchlistAction
   timestamp   DateTime        @default(now())
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingReportReason {
   SPAM
   DONT_KNOW_PERSON @map("dont_know_person")
   OTHER
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingReportStatus {
   PENDING // Initial state - awaiting review
   DISMISSED // User clicked "Don't block"
   BLOCKED // Added to watchlist
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum SystemReportStatus {
   PENDING // Not yet reviewed by system admin
   BLOCKED // Added to global blocklist
   DISMISSED // System admin dismissed (won't see again)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingReport {
@@ -2168,6 +3239,15 @@ model BookingReport {
   @@index([globalWatchlistId])
   @@index([systemStatus])
   @@index([createdAt])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum WrongAssignmentReportStatus {
@@ -2175,6 +3255,15 @@ enum WrongAssignmentReportStatus {
   REVIEWED // Admin has seen it
   RESOLVED // Corrective action taken
   DISMISSED // Admin decided no action needed
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model WrongAssignmentReport {
@@ -2200,16 +3289,43 @@ model WrongAssignmentReport {
   @@index([reviewedById])
   @@index([createdAt])
   @@index([teamId, status, createdAt])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BillingPeriod {
   MONTHLY
   ANNUALLY
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BillingMode {
   SEATS
   ACTIVE_USERS
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OrganizationOnboarding {
@@ -2266,6 +3382,15 @@ model OrganizationOnboarding {
 
   @@index([orgOwnerEmail])
   @@index([stripeCustomerId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model InternalNotePreset {
@@ -2280,11 +3405,29 @@ model InternalNotePreset {
 
   @@unique([teamId, name])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum FilterSegmentScope {
   USER
   TEAM
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model FilterSegment {
@@ -2314,6 +3457,15 @@ model FilterSegment {
   @@index([scope, userId, tableIdentifier])
   // For team-scoped segments: scope + teamId + tableIdentifier
   @@index([scope, teamId, tableIdentifier])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model UserFilterSegmentPreference {
@@ -2330,6 +3482,15 @@ model UserFilterSegmentPreference {
   @@unique([userId, tableIdentifier])
   @@index([userId])
   @@index([segmentId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingInternalNote {
@@ -2349,11 +3510,29 @@ model BookingInternalNote {
 
   @@unique([bookingId, notePresetId])
   @@index([bookingId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum RoleType {
   SYSTEM
   CUSTOM
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model Role {
@@ -2371,6 +3550,15 @@ model Role {
 
   @@unique([name, teamId])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model RolePermission {
@@ -2385,12 +3573,30 @@ model RolePermission {
   @@index([roleId])
   // TODO: come back to this with indexs.
   @@index([action])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingAuditType {
   RECORD_CREATED @map("record_created")
   RECORD_UPDATED @map("record_updated")
   RECORD_DELETED @map("record_deleted")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingAuditAction {
@@ -2424,6 +3630,15 @@ enum BookingAuditAction {
   // Seat management
   SEAT_BOOKED      @map("seat_booked")
   SEAT_RESCHEDULED @map("seat_rescheduled")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum BookingAuditSource {
@@ -2434,6 +3649,15 @@ enum BookingAuditSource {
   SYSTEM     @map("system")
   MAGIC_LINK @map("magic_link")
   UNKNOWN    @map("unknown")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum AuditActorType {
@@ -2442,6 +3666,15 @@ enum AuditActorType {
   ATTENDEE @map("attendee") // Has Attendee record with us
   SYSTEM   @map("system") // Automated actions
   APP      @map("app") // App-triggered actions (payment webhooks, integrations)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AuditActor {
@@ -2480,6 +3713,15 @@ model AuditActor {
   @@index([userUuid])
   @@index([attendeeId])
   @@index([credentialId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model BookingAudit {
@@ -2525,6 +3767,15 @@ model BookingAudit {
   @@index([bookingUid])
   @@index([timestamp])
   @@index([operationId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum PhoneNumberSubscriptionStatus {
@@ -2535,6 +3786,15 @@ enum PhoneNumberSubscriptionStatus {
   INCOMPLETE_EXPIRED
   TRIALING
   UNPAID
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 // Cal AI Voice Agent
@@ -2568,6 +3828,15 @@ model Agent {
   @@index([teamId])
   @@index([inboundEventTypeId])
   @@index([outboundEventTypeId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CalAiPhoneNumber {
@@ -2602,6 +3871,15 @@ model CalAiPhoneNumber {
   @@index([teamId])
   @@index([inboundAgentId])
   @@index([outboundAgentId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model TeamBilling {
@@ -2631,6 +3909,15 @@ model TeamBilling {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model OrganizationBilling {
@@ -2660,6 +3947,15 @@ model OrganizationBilling {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model SeatChangeLog {
@@ -2693,11 +3989,29 @@ model SeatChangeLog {
   @@index([teamId, monthKey])
   @@index([teamId, processedInProrationId])
   @@index([monthKey])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum SeatChangeType {
   ADDITION
   REMOVAL
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model MonthlyProration {
@@ -2751,6 +4065,15 @@ model MonthlyProration {
   @@index([monthKey, status])
   @@index([status])
   @@index([teamId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum ProrationStatus {
@@ -2759,12 +4082,30 @@ enum ProrationStatus {
   CHARGED // Payment succeeded
   FAILED // Payment failed
   CANCELLED // Cancelled (e.g., subscription ended before charge)
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 enum CalendarCacheEventStatus {
   confirmed @map("confirmed")
   tentative @map("tentative")
   cancelled @map("cancelled")
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model CalendarCacheEvent {
@@ -2797,6 +4138,15 @@ model CalendarCacheEvent {
   @@unique([selectedCalendarId, externalId])
   @@index([start, end, status])
   @@index([selectedCalendarId, iCalUID])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model IntegrationAttributeSync {
@@ -2819,6 +4169,15 @@ model IntegrationAttributeSync {
 
   @@index([organizationId])
   @@index([credentialId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AttributeSyncRule {
@@ -2831,6 +4190,15 @@ model AttributeSyncRule {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
 
 model AttributeSyncFieldMapping {
@@ -2848,4 +4216,13 @@ model AttributeSyncFieldMapping {
 
   @@unique([integrationAttributeSyncId, attributeId])
   @@index([integrationAttributeSyncId])
+model Resource {
+  id        String   @id @default(cuid())
+  name      String
+  type      String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 }
